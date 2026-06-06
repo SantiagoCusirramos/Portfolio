@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404-CORP | Soluciones de Software</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f0ede8;
+    --gray: #1a1a1a;
+    --gray2: #2a2a2a;
+    --accent: #e8e0d0;
+    --cyan: #00e5ff;
+    --orange: #ff6b35;
+    --muted: #888;
+    --border: rgba(255,255,255,0.08);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ---- CURSOR ---- */
+  body { cursor: none; }
+  #cursor {
+    width: 8px; height: 8px;
+    background: var(--cyan);
+    border-radius: 50%;
+    position: fixed; pointer-events: none; z-index: 9999;
+    transform: translate(-50%,-50%);
+    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+  }
+  #cursor.big { width: 40px; height: 40px; background: transparent; border: 1px solid var(--cyan); }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 48px;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.7);
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 14px; font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--white);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span {
+    display: inline-block;
+    width: 28px; height: 28px;
+    background: var(--white);
+    color: var(--black);
+    font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 3px;
+    font-family: var(--font-display);
+    font-size: 16px;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--cyan); }
+  .nav-cta {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.12em;
+    background: var(--white);
+    color: var(--black);
+    padding: 9px 20px;
+    border: none; text-decoration: none;
+    font-weight: 700;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--cyan); }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-grid {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+  .hero-noise {
+    position: absolute; inset: 0; z-index: 0;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+  .hero-glow {
+    position: absolute; top: -200px; left: 50%;
+    transform: translateX(-50%);
+    width: 800px; height: 600px;
+    background: radial-gradient(ellipse, rgba(0,229,255,0.06) 0%, transparent 70%);
+    pointer-events: none; z-index: 0;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; }
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.3em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--cyan);
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    margin-bottom: 32px;
+  }
+  .hero-title .accent { color: var(--cyan); }
+  .hero-sub {
+    font-size: 16px; line-height: 1.7;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 48px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 0.15em; font-weight: 700;
+    background: var(--cyan);
+    color: var(--black);
+    padding: 14px 32px;
+    border: none; text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
+  .btn-ghost {
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 0.15em; font-weight: 700;
+    background: transparent;
+    color: var(--white);
+    padding: 13px 32px;
+    border: 1px solid var(--border);
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--white); }
+
+  .hero-stats {
+    position: absolute; right: 48px; bottom: 80px;
+    display: flex; flex-direction: column; gap: 24px;
+    z-index: 1;
+  }
+  .stat-item {
+    text-align: right;
+    border-right: 1px solid var(--border);
+    padding-right: 24px;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 40px; line-height: 1;
+    color: var(--white);
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  /* ---- TICKER ---- */
+  .ticker {
+    background: var(--white);
+    color: var(--black);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex; gap: 0;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0 40px;
+    border-right: 1px solid rgba(0,0,0,0.15);
+  }
+  .ticker-item .dot { color: var(--orange); margin-right: 8px; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---- SECTION SHARED ---- */
+  section { padding: 100px 48px; }
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 0.4em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-label::before {
+    content: attr(data-num);
+    color: var(--cyan);
+    font-size: 11px;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 0.95;
+    margin-bottom: 24px;
+  }
+  .section-sub {
+    font-size: 15px; line-height: 1.7;
+    color: var(--muted);
+    max-width: 480px;
+    margin-bottom: 64px;
+  }
+
+  /* ---- SERVICES ---- */
+  #servicios { background: var(--black); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .service-card {
+    background: var(--black);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: none;
+  }
+  .service-card:hover { background: var(--gray); }
+  .service-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 2px;
+    background: var(--cyan);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    font-size: 28px; margin-bottom: 20px;
+    display: block;
+  }
+  .service-num {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 0.3em;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .service-name {
+    font-family: var(--font-display);
+    font-size: 26px; letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+  .service-desc {
+    font-size: 13px; line-height: 1.7;
+    color: var(--muted);
+  }
+  .service-arrow {
+    position: absolute; bottom: 36px; right: 36px;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: var(--muted);
+    transition: color 0.2s, transform 0.2s;
+  }
+  .service-card:hover .service-arrow { color: var(--cyan); transform: translate(4px, -4px); }
+
+  /* ---- FEATURED SYSTEMS ---- */
+  #sistemas { background: var(--gray); }
+  .systems-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+  }
+  .system-item {
+    background: var(--gray);
+    padding: 48px 44px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+  .system-item:hover { background: var(--gray2); }
+  .system-item.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .system-badge {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 0.3em;
+    background: var(--cyan);
+    color: var(--black);
+    padding: 4px 12px;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+  .system-title {
+    font-family: var(--font-display);
+    font-size: 36px; line-height: 1;
+    margin-bottom: 16px;
+  }
+  .system-desc {
+    font-size: 14px; line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .system-features {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .system-features li {
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 0.05em;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .system-features li::before {
+    content: '→';
+    color: var(--cyan);
+  }
+  .system-visual {
+    background: var(--black);
+    border: 1px solid var(--border);
+    height: 280px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .mock-screen {
+    width: 90%; height: 85%;
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 16px;
+  }
+  .mock-bar {
+    height: 6px;
+    background: var(--gray);
+    border-radius: 3px;
+  }
+  .mock-bar.wide { width: 80%; }
+  .mock-bar.mid { width: 55%; }
+  .mock-bar.short { width: 35%; }
+  .mock-row {
+    display: flex; gap: 8px;
+    height: 28px;
+  }
+  .mock-cell {
+    background: var(--gray);
+    flex: 1;
+    border-radius: 2px;
+  }
+  .mock-cell.cyan { background: rgba(0,229,255,0.15); }
+  .mock-cell.sm { flex: 0 0 60px; }
+  .mock-header {
+    display: flex; gap: 8px; margin-bottom: 12px;
+  }
+  .mock-dot {
+    width: 8px; height: 8px;
+    background: var(--gray2);
+    border-radius: 50%;
+  }
+  .mock-dot.active { background: var(--cyan); }
+
+  /* ---- TEAM ---- */
+  #equipo { background: var(--black); }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    margin-top: 0;
+  }
+  .team-card {
+    background: var(--black);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .team-avatar {
+    width: 72px; height: 72px;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    font-family: var(--font-display);
+    font-size: 32px;
+    color: var(--cyan);
+    position: relative;
+  }
+  .team-avatar::before {
+    content: '';
+    position: absolute; inset: -4px;
+    border: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+  .team-card:hover .team-avatar::before { border-color: var(--cyan); }
+  .team-name {
+    font-family: var(--font-display);
+    font-size: 28px; letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  .team-role {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.2em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .team-bio {
+    font-size: 13px; line-height: 1.7;
+    color: var(--muted);
+  }
+  .team-index {
+    position: absolute; top: 48px; right: 40px;
+    font-family: var(--font-display);
+    font-size: 80px; line-height: 1;
+    color: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+
+  /* ---- WHY US ---- */
+  #por-que {
+    background: var(--cyan);
+    color: var(--black);
+  }
+  #por-que .section-label { color: rgba(0,0,0,0.5); }
+  #por-que .section-label::before { color: var(--black); }
+  #por-que .section-title { color: var(--black); }
+  #por-que .section-sub { color: rgba(0,0,0,0.6); }
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+    border: 1px solid rgba(0,0,0,0.15);
+    background: rgba(0,0,0,0.08);
+  }
+  .reason-item {
+    padding: 36px 32px;
+    border-right: 1px solid rgba(0,0,0,0.1);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+  .reason-num {
+    font-family: var(--font-display);
+    font-size: 52px; line-height: 1;
+    color: rgba(0,0,0,0.15);
+    margin-bottom: 12px;
+  }
+  .reason-title {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--black);
+    margin-bottom: 8px;
+  }
+  .reason-desc {
+    font-size: 13px; line-height: 1.6;
+    color: rgba(0,0,0,0.6);
+  }
+
+  /* ---- CONTACT ---- */
+  #contacto { background: var(--gray); }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-field {
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .form-field label {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .form-field input,
+  .form-field textarea,
+  .form-field select {
+    background: var(--black);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+    -webkit-appearance: none;
+  }
+  .form-field select option { background: var(--black); }
+  .form-field input:focus,
+  .form-field textarea:focus,
+  .form-field select:focus { border-color: var(--cyan); }
+  .form-field textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: 0.2em; font-weight: 700;
+    background: var(--cyan);
+    color: var(--black);
+    border: none;
+    padding: 16px 32px;
+    text-transform: uppercase;
+    cursor: none;
+    transition: opacity 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { opacity: 0.85; }
+  .contact-info { padding-top: 8px; }
+  .contact-info-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .contact-info-label {
+    font-family: var(--font-mono);
+    font-size: 10px; letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+  .contact-info-value {
+    font-family: var(--font-display);
+    font-size: 22px;
+    color: var(--white);
+  }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 48px;
+    display: flex;
+    align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 24px;
+  }
+  .footer-logo {
+    font-family: var(--font-mono);
+    font-size: 13px; font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--white);
+  }
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--muted);
+  }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.1em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--cyan); }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { opacity: 0; animation: fadeInUp 0.7s ease forwards; }
+  .fade-in-1 { animation-delay: 0.1s; }
+  .fade-in-2 { animation-delay: 0.25s; }
+  .fade-in-3 { animation-delay: 0.4s; }
+  .fade-in-4 { animation-delay: 0.55s; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 72px 24px; }
+    #hero { padding: 100px 24px 72px; }
+    .hero-stats { display: none; }
+    .systems-layout { grid-template-columns: 1fr; }
+    .system-item.featured { grid-template-columns: 1fr; }
+    .system-visual { display: none; }
+    .team-grid { grid-template-columns: 1fr; }
+    .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+    footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">
+    <span>404</span>
+    404-CORP
+  </a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#sistemas">Sistemas</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+    <li><a href="#por-que">Por qué nosotros</a></li>
+  </ul>
+  <a class="nav-cta" href="#contacto">Contáctanos</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-noise"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tag fade-in fade-in-1">Software a medida · Arequipa, Perú</div>
+    <h1 class="hero-title fade-in fade-in-2">
+      SISTEMAS<br>
+      QUE <span class="accent">FUNCIONAN.</span><br>
+      PUNTO.
+    </h1>
+    <p class="hero-sub fade-in fade-in-3">
+      Desarrollamos soluciones digitales reales para negocios reales. Facturación, ventas, inventario, CRM — todo lo que tu empresa necesita para crecer, sin complicaciones.
+    </p>
+    <div class="hero-actions fade-in fade-in-4">
+      <a href="#sistemas" class="btn-primary">Ver sistemas →</a>
+      <a href="#equipo" class="btn-ghost">Conoce al equipo</a>
+    </div>
+  </div>
+  <div class="hero-stats fade-in fade-in-4">
+    <div class="stat-item">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Sistemas listos</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Developers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Posibilidades</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner" id="ticker-inner">
+    <span class="ticker-item"><span class="dot">●</span>FACTURACIÓN</span>
+    <span class="ticker-item"><span class="dot">●</span>INVENTARIO</span>
+    <span class="ticker-item"><span class="dot">●</span>CRM / ERP</span>
+    <span class="ticker-item"><span class="dot">●</span>DESARROLLO WEB</span>
+    <span class="ticker-item"><span class="dot">●</span>BARBERIAS</span>
+    <span class="ticker-item"><span class="dot">●</span>RESTAURANTES</span>
+    <span class="ticker-item"><span class="dot">●</span>MECÁNICAS</span>
+    <span class="ticker-item"><span class="dot">●</span>LIBRERÍAS</span>
+    <span class="ticker-item"><span class="dot">●</span>PASTELERÍAS</span>
+    <span class="ticker-item"><span class="dot">●</span>AUTOESCUELAS</span>
+    <span class="ticker-item"><span class="dot">●</span>VENTAS</span>
+    <span class="ticker-item"><span class="dot">●</span>404-CORP</span>
+    <span class="ticker-item"><span class="dot">●</span>FACTURACIÓN</span>
+    <span class="ticker-item"><span class="dot">●</span>INVENTARIO</span>
+    <span class="ticker-item"><span class="dot">●</span>CRM / ERP</span>
+    <span class="ticker-item"><span class="dot">●</span>DESARROLLO WEB</span>
+    <span class="ticker-item"><span class="dot">●</span>BARBERIAS</span>
+    <span class="ticker-item"><span class="dot">●</span>RESTAURANTES</span>
+    <span class="ticker-item"><span class="dot">●</span>MECÁNICAS</span>
+    <span class="ticker-item"><span class="dot">●</span>LIBRERÍAS</span>
+    <span class="ticker-item"><span class="dot">●</span>PASTELERÍAS</span>
+    <span class="ticker-item"><span class="dot">●</span>AUTOESCUELAS</span>
+    <span class="ticker-item"><span class="dot">●</span>VENTAS</span>
+    <span class="ticker-item"><span class="dot">●</span>404-CORP</span>
+  </div>
+</div>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="section-label" data-num="01">Servicios</div>
+  <h2 class="section-title">LO QUE<br>HACEMOS</h2>
+  <p class="section-sub">Soluciones completas de software, desde interfaces web modernas hasta sistemas de gestión empresarial.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🌐</span>
+      <div class="service-num">SRV — 001</div>
+      <div class="service-name">DESARROLLO WEB</div>
+      <p class="service-desc">Sitios y aplicaciones web a medida, con interfaces limpias, rápidas y que realmente convierten visitantes en clientes.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧾</span>
+      <div class="service-num">SRV — 002</div>
+      <div class="service-name">FACTURACIÓN</div>
+      <p class="service-desc">Sistema completo de facturación electrónica, control de pagos, historial de clientes e integración contable.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📊</span>
+      <div class="service-num">SRV — 003</div>
+      <div class="service-name">VENTAS</div>
+      <p class="service-desc">Gestión de puntos de venta, seguimiento de pedidos, reportes en tiempo real y análisis de rendimiento comercial.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">📦</span>
+      <div class="service-num">SRV — 004</div>
+      <div class="service-name">INVENTARIO</div>
+      <p class="service-desc">Control total de stock: alertas automáticas, trazabilidad de productos, entradas y salidas y reportes detallados.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏢</span>
+      <div class="service-num">SRV — 005</div>
+      <div class="service-name">CRM / ERP</div>
+      <p class="service-desc">El sistema definitivo: gestión de clientes, recursos, procesos y toda tu empresa en una sola plataforma integrada.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">⚙️</span>
+      <div class="service-num">SRV — 006</div>
+      <div class="service-name">A MEDIDA</div>
+      <p class="service-desc">¿Tienes una necesidad específica? Diseñamos y construimos el sistema exacto que tu negocio requiere, sin moldes genéricos.</p>
+      <div class="service-arrow">↗</div>
+    </div>
+  </div>
+</section>
+
+<!-- SISTEMAS ESPECIALIZADOS -->
+<section id="sistemas">
+  <div class="section-label" data-num="02">Sistemas especializados</div>
+  <h2 class="section-title">SISTEMAS<br>POR RUBRO</h2>
+  <p class="section-sub">Cada industria tiene sus propias necesidades. Desarrollamos sistemas pensados específicamente para cada tipo de negocio.</p>
+
+  <div class="systems-layout">
+
+    <!-- FEATURED: Barbería -->
+    <div class="system-item featured">
+      <div>
+        <div class="system-badge">DESTACADO</div>
+        <h3 class="system-title">SISTEMA PARA BARBERÍAS</h3>
+        <p class="system-desc">Control total de tu barbería: agenda de citas, gestión de barberos, historial de clientes, ventas de productos y reportes de ingresos diarios.</p>
+        <ul class="system-features">
+          <li>Reserva de citas online y presencial</li>
+          <li>Perfil y comisiones por barbero</li>
+          <li>Historial y preferencias de clientes</li>
+          <li>Control de caja e ingresos diarios</li>
+          <li>Panel de estadísticas y tendencias</li>
+        </ul>
+      </div>
+      <div class="system-visual">
+        <div class="mock-screen">
+          <div class="mock-header">
+            <div class="mock-dot active"></div>
+            <div class="mock-dot"></div>
+            <div class="mock-dot"></div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-cell cyan"></div>
+            <div class="mock-cell sm"></div>
+          </div>
+          <div class="mock-bar wide" style="margin: 8px 0;"></div>
+          <div class="mock-bar mid"></div>
+          <div style="height: 12px;"></div>
+          <div class="mock-row"><div class="mock-cell"></div><div class="mock-cell"></div><div class="mock-cell cyan"></div></div>
+          <div style="height: 8px;"></div>
+          <div class="mock-row"><div class="mock-cell"></div><div class="mock-cell cyan"></div><div class="mock-cell"></div></div>
+          <div style="height: 8px;"></div>
+          <div class="mock-row"><div class="mock-cell cyan"></div><div class="mock-cell"></div><div class="mock-cell"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESTAURANTE -->
+    <div class="system-item">
+      <div class="system-badge" style="background: var(--orange);">GASTRONOMÍA</div>
+      <h3 class="system-title">RESTAURANTES & FAST FOOD</h3>
+      <p class="system-desc">Gestión de mesas, pedidos en cocina, carta digital, control de delivery y cierre de caja rápido para negocios de comida.</p>
+      <ul class="system-features">
+        <li>Pantalla de cocina en tiempo real</li>
+        <li>Gestión de mesas y turnos</li>
+        <li>Carta digital con QR</li>
+        <li>Integración con delivery</li>
+      </ul>
+    </div>
+
+    <!-- MECÁNICA -->
+    <div class="system-item">
+      <div class="system-badge" style="background: var(--orange);">AUTOMOTRIZ</div>
+      <h3 class="system-title">TALLERES MECÁNICOS</h3>
+      <p class="system-desc">Registro de vehículos, órdenes de trabajo, presupuestos, control de repuestos y seguimiento del estado de cada reparación.</p>
+      <ul class="system-features">
+        <li>Orden de trabajo digital</li>
+        <li>Inventario de repuestos</li>
+        <li>Historial del vehículo</li>
+        <li>Notificaciones al cliente</li>
+      </ul>
+    </div>
+
+    <!-- LIBRERÍA -->
+    <div class="system-item">
+      <div class="system-badge">RETAIL</div>
+      <h3 class="system-title">LIBRERÍAS & PAPELERÍAS</h3>
+      <p class="system-desc">Control de stock por categoría, punto de venta rápido, gestión de proveedores y reportes de productos más vendidos.</p>
+      <ul class="system-features">
+        <li>Catálogo de productos con foto</li>
+        <li>POS táctil e intuitivo</li>
+        <li>Alertas de stock bajo</li>
+        <li>Gestión de proveedores</li>
+      </ul>
+    </div>
+
+    <!-- AUTOESCUELA -->
+    <div class="system-item">
+      <div class="system-badge">EDUCACIÓN</div>
+      <h3 class="system-title">AUTOESCUELAS</h3>
+      <p class="system-desc">Agenda de clases prácticas y teóricas, control de horas por alumno, pagos y seguimiento de licencias y exámenes.</p>
+      <ul class="system-features">
+        <li>Calendario de instructores</li>
+        <li>Progreso por alumno</li>
+        <li>Control de pagos y cuotas</li>
+        <li>Documentos y licencias</li>
+      </ul>
+    </div>
+
+    <!-- PASTELERÍA -->
+    <div class="system-item">
+      <div class="system-badge">PASTELERÍA</div>
+      <h3 class="system-title">PASTELERÍAS & BAKERIES</h3>
+      <p class="system-desc">Pedidos con fecha de entrega, control de producción, recetas, ingredientes y caja para negocios de repostería artesanal.</p>
+      <ul class="system-features">
+        <li>Pedidos por encargo con fecha</li>
+        <li>Recetas y costos de producción</li>
+        <li>Control de ingredientes</li>
+        <li>Catálogo visual para clientes</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- POR QUÉ -->
+<section id="por-que">
+  <div class="section-label" data-num="03">Por qué elegirnos</div>
+  <h2 class="section-title">NO SOMOS<br>UNA ESTAFA.</h2>
+  <p class="section-sub">Sabemos que hay desconfianza con el software genérico. Por eso somos transparentes: te mostramos exactamente qué construimos y cómo trabajamos.</p>
+  <div class="reasons-grid">
+    <div class="reason-item">
+      <div class="reason-num">01</div>
+      <div class="reason-title">CÓDIGO REAL</div>
+      <p class="reason-desc">Cada sistema que ofrecemos ya tiene interfaces y modelos funcionando. No vendemos humo ni promesas vacías.</p>
+    </div>
+    <div class="reason-item">
+      <div class="reason-num">02</div>
+      <div class="reason-title">A TU MEDIDA</div>
+      <p class="reason-desc">Adaptamos cada sistema a tu negocio específico, no usamos plantillas genéricas que no encajan con tu forma de trabajar.</p>
+    </div>
+    <div class="reason-item">
+      <div class="reason-num">03</div>
+      <div class="reason-title">SOPORTE LOCAL</div>
+      <p class="reason-desc">Somos un equipo de Arequipa. Estamos cerca, respondemos rápido y podemos reunirnos contigo si lo necesitas.</p>
+    </div>
+    <div class="reason-item">
+      <div class="reason-num">04</div>
+      <div class="reason-title">PRECIO JUSTO</div>
+      <p class="reason-desc">Sabemos que eres un negocio pequeño o mediano. Nuestros precios son honestos y ajustados a la realidad del mercado local.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section id="equipo">
+  <div class="section-label" data-num="04">El equipo</div>
+  <h2 class="section-title">TRES PERSONAS.<br>UN OBJETIVO.</h2>
+  <p class="section-sub">Somos un equipo pequeño y enfocado. Cada uno trae habilidades complementarias para construir soluciones de calidad.</p>
+  <div class="team-grid">
+    <div class="team-card">
+      <div class="team-index">01</div>
+      <div class="team-avatar">SC</div>
+      <div class="team-name">SANTIAGO CUSIRRAMOS</div>
+      <div class="team-role">Co-Fundador · Developer</div>
+      <p class="team-bio">Parte del núcleo fundador de 404-Corp. Apasionado por construir sistemas que resuelvan problemas reales para negocios locales.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-index">02</div>
+      <div class="team-avatar">JP</div>
+      <div class="team-name">JOSÉ RODRIGO POSTIGO</div>
+      <div class="team-role">Co-Fundador · Developer</div>
+      <p class="team-bio">Enfocado en la arquitectura del software y la experiencia del usuario. Cree que el buen diseño es tan importante como el buen código.</p>
+    </div>
+    <div class="team-card">
+      <div class="team-index">03</div>
+      <div class="team-avatar">KG</div>
+      <div class="team-name">KEVIN GUERRA</div>
+      <div class="team-role">Co-Fundador · Developer</div>
+      <p class="team-bio">Especialista en lógica de negocio e integración de sistemas. Transforma requerimientos complejos en soluciones claras y funcionales.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="section-label" data-num="05">Contacto</div>
+  <h2 class="section-title">HABLEMOS.</h2>
+  <p class="section-sub">¿Tienes un proyecto en mente? Cuéntanos qué necesitas y te respondemos con una propuesta concreta.</p>
+
+  <div class="contact-layout">
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-field">
+        <label>Tu nombre</label>
+        <input type="text" placeholder="José Flores" required>
+      </div>
+      <div class="form-field">
+        <label>Email o WhatsApp</label>
+        <input type="text" placeholder="contacto@tunegocio.com" required>
+      </div>
+      <div class="form-field">
+        <label>Tipo de negocio</label>
+        <select>
+          <option value="">Selecciona una opción...</option>
+          <option>Barbería</option>
+          <option>Restaurante / Comida rápida</option>
+          <option>Taller mecánico</option>
+          <option>Librería / Papelería</option>
+          <option>Autoescuela</option>
+          <option>Pastelería</option>
+          <option>Otro tipo de negocio</option>
+          <option>Necesito desarrollo web</option>
+          <option>Necesito sistema de facturación</option>
+          <option>Necesito CRM / ERP</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>¿Qué necesitas?</label>
+        <textarea placeholder="Cuéntanos brevemente qué problema quieres resolver o qué sistema te interesa..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Enviar mensaje →</button>
+    </form>
+
+    <div class="contact-info">
+      <div class="contact-info-item">
+        <div class="contact-info-label">Ubicación</div>
+        <div class="contact-info-value">Arequipa, Perú</div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-label">Empresa</div>
+        <div class="contact-info-value">404-CORP Software</div>
+      </div>
+      <div class="contact-info-item">
+        <div class="contact-info-label">Tiempo de respuesta</div>
+        <div class="contact-info-value">Menos de 24 horas</div>
+      </div>
+      <div class="contact-info-item" style="border: none;">
+        <div class="contact-info-label">Modalidad</div>
+        <div class="contact-info-value">Presencial + Remoto</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">404-CORP © 2025</div>
+  <div class="footer-links">
+    <a href="#servicios">Servicios</a>
+    <a href="#sistemas">Sistemas</a>
+    <a href="#equipo">Equipo</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+  <div class="footer-copy">Hecho en Arequipa, Perú — con código real</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .service-card, .system-item, .team-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+  });
+
+  // Form submit mock
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = '¡Mensaje enviado! ✓';
+    btn.style.background = '#00ff88';
+    setTimeout(() => {
+      btn.textContent = 'Enviar mensaje →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Intersection observer for fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .system-item, .team-card, .reason-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease, background 0.3s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
