@@ -1,15 +1,40 @@
-# Portfolio: Santiago Cusirramos (in design)
+# Portfolio: Santiago Cusirramos
 
-> 🚧 **Ideas and design base only.** The site will be built from these notes.
+🌐 **Live:** https://santiagocusirramos.github.io/Portfolio/
 
-| Folder | Content |
-|---|---|
-| `design-base/` | The **404-CORP** landing pages by **Kevin Guerra** (v1 and v2 with animations), the visual base for the portfolio. Their original git history is kept in this repo |
-| `docs/IDEAS.md` | What the portfolio should contain and how to build it (in Spanish) |
-| `docs/DISENO.md` | Design system taken from 404-CORP: colors, fonts, animations and components (in Spanish) |
+> 🚧 **v0.1: first version.** It will keep changing little by little (screenshots, demos and more sections are on the way).
 
-Open `design-base/404corp-v2.html` in a browser to see the style.
+A personal portfolio built with **Astro**, using the visual style of **404-CORP**: near-black background, cyan and orange accents, Bebas Neue + JetBrains Mono + Syne, a WebGL wave shader, floating stars, scanlines, a glitch title and scroll reveals.
+
+## Stack
+
+- [Astro](https://astro.build/): a static site with no client framework, just a small vanilla script for the effects.
+- Deployed to **GitHub Pages** with GitHub Actions on every push to `main`.
+- Respects `prefers-reduced-motion`. The custom cursor only appears with a mouse.
+
+## Editing content
+
+All the content lives in **`src/data/site.ts`**: profile, projects, research, experience, what I'm building, and more. To add a project, add an entry to `projects`.
+
+```bash
+npm install
+npm run dev       # http://localhost:4321/Portfolio/
+npm run build     # static output in dist/
+```
+
+## Structure
+
+```
+src/
+  data/site.ts         all the content
+  layouts/Base.astro   head, fonts, background effects (shader, stars, cursor, reveal)
+  pages/index.astro    the sections
+  pages/404.astro      glitch 404 page
+  styles/global.css    design tokens and shared styles (from 404-CORP)
+design-base/           the original 404-CORP pages by Kevin Guerra (reference)
+docs/                  ideas and design system (in Spanish)
+```
 
 ## Credits
 
-The design base (`design-base/`) was made by **Kevin Guerra** for 404-CORP (2026). The repo stays private until he agrees to have it reused publicly. The final site will credit him in the footer.
+The visual design is based on **404-CORP** by **Kevin Guerra**, used and adapted with his permission. The original pages are kept in `design-base/` along with their git history.

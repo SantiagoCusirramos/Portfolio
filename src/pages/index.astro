@@ -1,0 +1,375 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, ticker, services, projects, moreRepos, research, experience, building, why } from '../data/site';
+
+// Si quedan proyectos impares (sin contar el destacado), se completa la grilla con "More on GitHub"
+const needsFiller = projects.filter((p) => !p.featured).length % 2 === 1;
+
+const maxFunnel = research.funnel[0].value;
+const year = new Date().getFullYear();
+---
+<Base>
+  <nav>
+    <a class="logo" href="#hero"><span class="logo-mark">SC</span>{profile.short}</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#building">Building</a></li>
+    </ul>
+    <a class="nav-btn" href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero">
+      <p class="hero-tag mono">[ status: open to internships <span class="blink">_</span> ]</p>
+      <h1 class="hero-title">
+        <span class="t1">Santiago</span><br />
+        <span class="t2" data-text="Cusirramos">Cusirramos</span>
+      </h1>
+      <div class="hero-sub-row">
+        <span class="line"></span>
+        <p class="hero-sub mono">{profile.role}<br />{profile.location}</p>
+        <span class="line"></span>
+      </div>
+      <div class="terminal mono" aria-label="Short introduction">
+        <div class="term-bar"><i></i><i></i><i></i><span>~/santiago</span></div>
+        <p><span class="pr">$</span> whoami</p>
+        <p class="out">{profile.intro}</p>
+        <p><span class="pr">$</span> echo $MOTTO</p>
+        <p class="out accent">{profile.tagline}<span class="blink">▌</span></p>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn-p" href="#projects">See projects →</a>
+        <a class="btn-g" href={profile.github} target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span>scroll</span><div class="scroll-line"></div></div>
+    </section>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-inner">
+        {[...ticker, ...ticker].map((t) => <span class="tick-item mono"><span class="dot">●</span>{t}</span>)}
+      </div>
+    </div>
+
+    <!-- ABOUT / WHAT I DO -->
+    <section id="about" class="bg-void">
+      <div class="wrap">
+        <p class="s-label"><span class="num">01</span>What I do</p>
+        <h2 class="s-title reveal">Backend, data<br />and things that hold up</h2>
+        <p class="s-sub reveal">I like building the parts nobody sees until they break: APIs, databases, pipelines and the tests that keep them honest.</p>
+        <div class="srv-grid">
+          {services.map((s, i) => (
+            <article class="srv card reveal">
+              <span class="srv-ico" aria-hidden="true">{s.icon}</span>
+              <p class="srv-n mono">0{i + 1}</p>
+              <h3 class="srv-name">{s.name}</h3>
+              <p class="srv-desc">{s.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="bg-gray">
+      <div class="wrap">
+        <p class="s-label"><span class="num">02</span>Featured projects</p>
+        <h2 class="s-title reveal">Systems that<br />work</h2>
+        <p class="s-sub reveal">Each one has code, tests or a clear write-up you can check on GitHub.</p>
+        <div class="sys-grid">
+          {projects.map((p) => (
+            <article class:list={['sys card reveal', { span2: p.featured }]}>
+              <div>
+                <span class:list={['sys-badge mono', { orange: p.accent === 'orange' }]}>{p.badge}</span>
+                <h3 class="sys-title">{p.title}</h3>
+                <p class="sys-desc">{p.summary}</p>
+                <ul class="sys-feat mono">{p.points.map((pt) => <li>{pt}</li>)}</ul>
+                <div class="chips">{p.stack.map((s) => <span class="chip mono">{s}</span>)}</div>
+                <div class="sys-foot mono">
+                  <span>{p.role}</span>
+                  {p.repo && <a href={p.repo} target="_blank" rel="noopener">Code ↗</a>}
+                </div>
+              </div>
+              {p.featured && (
+                <div class="mock-ui" aria-hidden="true">
+                  <div class="m-top"><span class="m-dot c"></span><span class="m-dot o"></span><span class="m-dot"></span></div>
+                  <div class="m-bar" style="width:60%"></div>
+                  <div class="m-row"><span class="m-cell c"></span><span class="m-cell"></span><span class="m-cell s"></span></div>
+                  <div class="m-row"><span class="m-cell"></span><span class="m-cell c"></span><span class="m-cell s"></span></div>
+                  <div class="m-bar" style="width:40%"></div>
+                  <div class="m-row"><span class="m-cell"></span><span class="m-cell"></span><span class="m-cell c"></span></div>
+                  <span class="m-num">11</span>
+                </div>
+              )}
+            </article>
+          ))}
+          {needsFiller && (
+            <article class="sys card more reveal">
+              <span class="sys-badge mono orange">+ MORE</span>
+              <h3 class="sys-title">More on GitHub</h3>
+              <ul class="more-list">
+                {moreRepos.map((r) => (
+                  <li><a href={r.url} target="_blank" rel="noopener"><span class="mono">{r.name}</span><small>{r.desc}</small></a></li>
+                ))}
+              </ul>
+              <div class="sys-foot mono"><span>All repositories</span><a href={profile.github} target="_blank" rel="noopener">GitHub ↗</a></div>
+            </article>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" class="bg-void">
+      <div class="wrap research">
+        <div>
+          <p class="s-label"><span class="num">03</span>Research</p>
+          <h2 class="s-title reveal">95.6% of the<br />data was copies</h2>
+          <h3 class="r-title">{research.title}</h3>
+          <p class="s-sub">{research.summary}</p>
+          <p class="lesson mono">→ {research.lesson}</p>
+        </div>
+        <div class="funnel reveal" role="img" aria-label="Dataset audit: 2,405 files, 105 unique, 100 visually distinct, 92 clean">
+          {research.funnel.map((f) => (
+            <div class="f-row">
+              <span class="f-lbl mono">{f.label}</span>
+              <span class="f-bar" style={`--w:${Math.max((f.value / maxFunnel) * 100, 4)}%`}></span>
+              <span class="f-val">{f.value.toLocaleString('en-US')}</span>
+            </div>
+          ))}
+          <p class="f-note mono">7 models (CNN → ViT) on clean data: chance level (~25%).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY -->
+    <section id="why" class="bg-cyan">
+      <div class="wrap">
+        <p class="s-label"><span class="num">04</span>Why work with me</p>
+        <h2 class="s-title">The boring parts,<br />done right</h2>
+        <div class="why-grid">
+          {why.map((w, i) => (
+            <div class="why">
+              <p class="why-n">0{i + 1}</p>
+              <h3 class="why-t">{w.t}</h3>
+              <p class="why-d">{w.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="bg-gray">
+      <div class="wrap">
+        <p class="s-label"><span class="num">05</span>Experience</p>
+        <h2 class="s-title reveal">Where I've<br />been</h2>
+        <ol class="timeline">
+          {experience.map((e) => (
+            <li class="reveal">
+              <span class="tl-when mono">{e.when}</span>
+              <div>
+                <h3 class="tl-what">{e.what}</h3>
+                <p class="tl-where mono">{e.where}</p>
+                <p class="tl-detail">{e.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- BUILDING -->
+    <section id="building" class="bg-void">
+      <div class="wrap">
+        <p class="s-label"><span class="num">06</span>Building now</p>
+        <h2 class="s-title reveal">In the<br />workshop</h2>
+        <div class="team-grid">
+          {building.map((b, i) => (
+            <a class="team card reveal" href={b.repo} target="_blank" rel="noopener">
+              <span class="t-idx">0{i + 1}</span>
+              <span class="t-av">{b.name[0]}</span>
+              <h3 class="t-name">{b.name}</h3>
+              <p class="t-role mono">{b.tag} · in design</p>
+              <p class="t-bio">{b.desc}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="bg-gray">
+      <div class="wrap ct-layout">
+        <div>
+          <p class="s-label"><span class="num">07</span>Contact</p>
+          <h2 class="s-title">Let's build<br />something</h2>
+          <p class="s-sub">Open to internships and junior roles in backend, data or full-stack. The fastest way to reach me is email.</p>
+          <a class="btn-p orange" href={`mailto:${profile.email}`}>Write me →</a>
+        </div>
+        <div class="ct-info">
+          <div class="ct-row"><p class="ct-lbl mono">Email</p><a class="ct-val" href={`mailto:${profile.email}`}>{profile.email}</a></div>
+          <div class="ct-row"><p class="ct-lbl mono">GitHub</p><a class="ct-val" href={profile.github} target="_blank" rel="noopener">SantiagoCusirramos</a></div>
+          <div class="ct-row"><p class="ct-lbl mono">LinkedIn</p><a class="ct-val" href={profile.linkedin} target="_blank" rel="noopener">santiago-cusirramos</a></div>
+          <div class="ct-row"><p class="ct-lbl mono">Based in</p><p class="ct-val">{profile.location}</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="logo"><span class="logo-mark">SC</span>{profile.short}</span>
+    <p class="ft-copy mono">© {year} Santiago Cusirramos · Made in Arequipa with real code</p>
+    <p class="ft-copy mono">Design based on <a href="https://github.com/404-Corp" target="_blank" rel="noopener">404-CORP</a> by Kevin Guerra</p>
+  </footer>
+</Base>
+
+<style>
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 120px 52px 96px; text-align: center; }
+  .hero-tag { font-size: 11px; letter-spacing: .35em; color: var(--orange); text-transform: uppercase; margin-bottom: 20px; animation: fadeInUp .8s ease both; }
+  .hero-title { font-family: var(--display); font-size: clamp(72px, 13vw, 190px); line-height: .88; font-weight: 400; animation: fadeInUp .9s ease .1s both; }
+  .t2 { color: var(--cyan); position: relative; display: inline-block; animation: glitch1 7s ease infinite; }
+  .t2::before { content: attr(data-text); position: absolute; inset: 0; color: var(--orange); animation: glitch2 7s ease infinite; }
+  .hero-sub-row { display: flex; align-items: center; gap: 24px; margin: 24px 0 32px; animation: fadeInUp .9s ease .25s both; }
+  .hero-sub-row .line { width: 60px; height: 1px; background: rgba(255,255,255,.15); }
+  .hero-sub { font-size: 12px; letter-spacing: .15em; color: var(--muted); text-transform: uppercase; line-height: 1.9; }
+  .terminal { width: min(620px, 100%); text-align: left; background: rgba(5,5,7,.82); border: 1px solid var(--border); padding: 0 22px 18px; font-size: 13px; line-height: 1.7; margin-bottom: 36px; backdrop-filter: blur(6px); animation: fadeInUp .9s ease .3s both; }
+  .term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 0; margin-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--muted); font-size: 11px; }
+  .term-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--gray2); }
+  .term-bar i:first-child { background: var(--orange); }
+  .term-bar i:nth-child(2) { background: var(--cyan); }
+  .term-bar span { margin-left: 8px; }
+  .pr { color: var(--cyan); margin-right: 8px; }
+  .out { color: var(--muted); margin-bottom: 8px; }
+  .out.accent { color: var(--white); }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; animation: fadeInUp .9s ease .4s both; }
+  .scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .scroll-hint span { font-family: var(--mono); font-size: 9px; letter-spacing: .3em; color: var(--muted); text-transform: uppercase; }
+  .scroll-line { width: 1px; height: 44px; background: linear-gradient(180deg, rgba(0,229,255,.6), transparent); animation: scrollPulse 2s ease infinite; }
+
+  /* TICKER */
+  .ticker-wrap { position: relative; z-index: 10; background: var(--white); overflow: hidden; padding: 13px 0; white-space: nowrap; }
+  .ticker-inner { display: inline-flex; animation: tick 32s linear infinite; }
+  .tick-item { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--black); padding: 0 40px; border-right: 1px solid rgba(0,0,0,.1); }
+  .tick-item .dot { color: var(--orange); margin-right: 8px; }
+
+  /* Fondos de sección */
+  .bg-void { background: var(--void); }
+  .bg-gray { background: var(--gray); }
+  .bg-cyan { background: var(--cyan); color: var(--black); }
+  .bg-cyan .s-label, .bg-cyan .s-label .num { color: rgba(0,0,0,.6); }
+
+  /* WHAT I DO */
+  .srv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); background: var(--border); border: 1px solid var(--border); gap: 1px; }
+  .srv { background: var(--void); padding: 40px 36px; position: relative; overflow: hidden; transition: background .3s; }
+  .srv::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--cyan), transparent); transform: scaleX(0); transform-origin: left; transition: transform .4s; }
+  .srv:hover { background: var(--gray); }
+  .srv:hover::before { transform: scaleX(1); }
+  .srv-ico { font-size: 26px; display: block; margin-bottom: 18px; filter: grayscale(1); transition: filter .3s; }
+  .srv:hover .srv-ico { filter: none; }
+  .srv-n { font-size: 10px; letter-spacing: .3em; color: var(--muted); margin-bottom: 10px; }
+  .srv-name { font-family: var(--display); font-weight: 400; font-size: 28px; letter-spacing: .04em; margin-bottom: 12px; }
+  .srv-desc { font-size: 14px; line-height: 1.75; color: var(--muted); }
+
+  /* PROJECTS */
+  .sys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); }
+  .sys { background: var(--gray); padding: 44px 40px; transition: background .3s; }
+  .sys:hover { background: var(--gray2); }
+  .sys.span2 { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .sys-badge { font-size: 10px; font-weight: 700; letter-spacing: .25em; background: var(--cyan); color: var(--black); padding: 4px 14px; display: inline-block; margin-bottom: 18px; }
+  .sys-badge.orange { background: var(--orange); }
+  .sys-title { font-family: var(--display); font-weight: 400; font-size: 36px; line-height: 1; margin-bottom: 12px; }
+  .sys-desc { font-size: 14px; line-height: 1.75; color: var(--muted); margin-bottom: 22px; }
+  .sys-feat { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+  .sys-feat li { font-size: 12px; color: var(--muted); display: flex; gap: 10px; }
+  .sys-feat li::before { content: '→'; color: var(--cyan); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
+  .chip { font-size: 10px; letter-spacing: .1em; padding: 4px 10px; border: 1px solid rgba(255,255,255,.12); color: var(--white); }
+  .sys-foot { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; border-top: 1px solid var(--border); padding-top: 14px; }
+  .sys-foot a { color: var(--cyan); text-decoration: none; }
+  .mock-ui { background: var(--black); border: 1px solid var(--border); height: 260px; padding: 20px; display: flex; flex-direction: column; gap: 10px; position: relative; overflow: hidden; }
+  .mock-ui::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 60%, var(--black) 100%); }
+  .m-top { display: flex; gap: 8px; margin-bottom: 4px; }
+  .m-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray2); }
+  .m-dot.c { background: var(--cyan); }
+  .m-dot.o { background: var(--orange); }
+  .m-bar { height: 5px; border-radius: 2px; background: var(--gray2); }
+  .m-row { display: flex; gap: 6px; height: 26px; }
+  .m-cell { flex: 1; background: var(--gray2); border-radius: 2px; }
+  .m-cell.c { background: rgba(0,229,255,.15); }
+  .m-cell.s { flex: 0 0 50px; }
+  .m-num { position: absolute; bottom: 16px; right: 20px; font-family: var(--display); font-size: 72px; line-height: 1; color: rgba(0,229,255,.1); z-index: 1; }
+
+  .more-list { list-style: none; display: flex; flex-direction: column; margin: 8px 0 22px; }
+  .more-list a { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); text-decoration: none; font-size: 13px; transition: color .2s; }
+  .more-list a:hover { color: var(--cyan); }
+  .more-list small { color: var(--muted); font-size: 12px; }
+
+  /* RESEARCH */
+  .research { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .r-title { font-size: 18px; margin-bottom: 14px; }
+  .research .s-sub { margin-bottom: 24px; }
+  .lesson { color: var(--orange); font-size: 13px; letter-spacing: .08em; }
+  .funnel { background: var(--black); border: 1px solid var(--border); padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+  .f-row { display: grid; grid-template-columns: 150px 1fr 64px; align-items: center; gap: 14px; }
+  .f-lbl { font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+  .f-bar { height: 14px; width: var(--w); background: linear-gradient(90deg, var(--cyan), rgba(0,229,255,.35)); }
+  .f-row:last-of-type .f-bar { background: var(--orange); }
+  .f-val { font-family: var(--display); font-size: 26px; text-align: right; }
+  .f-note { font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 14px; }
+
+  /* WHY */
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); border: 1px solid rgba(0,0,0,.12); margin-top: 40px; }
+  .why { padding: 36px 30px; border-right: 1px solid rgba(0,0,0,.1); transition: background .25s; }
+  .why:hover { background: rgba(0,0,0,.06); }
+  .why-n { font-family: var(--display); font-size: 56px; color: rgba(0,0,0,.14); line-height: 1; margin-bottom: 10px; }
+  .why-t { font-family: var(--display); font-weight: 400; font-size: 24px; margin-bottom: 8px; }
+  .why-d { font-size: 14px; line-height: 1.65; color: rgba(0,0,0,.65); }
+
+  /* EXPERIENCE */
+  .timeline { list-style: none; border-left: 1px solid var(--border); margin-left: 8px; }
+  .timeline li { display: grid; grid-template-columns: 160px 1fr; gap: 28px; padding: 0 0 36px 32px; position: relative; }
+  .timeline li::before { content: ''; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; background: var(--cyan); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .tl-when { font-size: 11px; letter-spacing: .15em; color: var(--cyan); text-transform: uppercase; padding-top: 4px; }
+  .tl-what { font-family: var(--display); font-weight: 400; font-size: 28px; line-height: 1.05; }
+  .tl-where { font-size: 11px; letter-spacing: .15em; color: var(--orange); text-transform: uppercase; margin: 6px 0 8px; }
+  .tl-detail { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* BUILDING */
+  .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: var(--border); }
+  .team { background: var(--void); padding: 48px 40px; position: relative; overflow: hidden; text-decoration: none; display: block; transition: background .3s; }
+  .team:hover { background: var(--gray); }
+  .t-idx { position: absolute; top: 40px; right: 40px; font-family: var(--display); font-size: 96px; line-height: 1; color: rgba(255,255,255,.03); }
+  .t-av { width: 64px; height: 64px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 22px; font-family: var(--display); font-size: 30px; color: var(--cyan); background: var(--gray2); clip-path: polygon(0 0, 100% 0, 100% 75%, 75% 100%, 0 100%); }
+  .t-name { font-family: var(--display); font-weight: 400; font-size: 30px; letter-spacing: .04em; margin-bottom: 8px; }
+  .t-role { font-size: 10px; letter-spacing: .25em; color: var(--cyan); text-transform: uppercase; margin-bottom: 14px; }
+  .t-bio { font-size: 14px; line-height: 1.75; color: var(--muted); }
+
+  /* CONTACT */
+  .ct-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .ct-row { padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .ct-lbl { font-size: 10px; letter-spacing: .3em; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; }
+  .ct-val { font-family: var(--display); font-size: 24px; text-decoration: none; word-break: break-all; }
+  a.ct-val:hover { color: var(--cyan); }
+
+  /* FOOTER */
+  footer { position: relative; z-index: 10; background: var(--black); border-top: 1px solid var(--border); padding: 40px 52px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px; }
+  .ft-copy { font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+  .ft-copy a { color: var(--cyan); text-decoration: none; }
+
+  @media (max-width: 900px) {
+    #hero { padding: 100px 24px 88px; }
+    .hero-tag { font-size: 10px; letter-spacing: .18em; }
+    .sys-grid, .team-grid, .ct-layout, .research { grid-template-columns: 1fr; }
+    .sys.span2 { grid-template-columns: 1fr; }
+    .mock-ui { display: none; }
+    .timeline li { grid-template-columns: 1fr; gap: 6px; }
+    .f-row { grid-template-columns: 110px 1fr 54px; }
+    footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; }
+  }
+</style>

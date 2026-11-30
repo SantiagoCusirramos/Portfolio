@@ -1,5 +1,10 @@
 # Ideas para el portafolio
 
+> **Estado (29/11/2026):** ✅ **v0.1 publicada** con Astro + el CSS de 404, en https://santiagocusirramos.github.io/Portfolio/
+> - Ya están: hero con terminal, qué hago, 6 proyectos + "More on GitHub", investigación con el embudo, por qué yo, experiencia, en construcción, contacto y una página 404 con glitch.
+> - Faltan: capturas y videos de los proyectos, la versión en español, un formulario (Formspree), la terminal interactiva, el blog y las demos en vivo.
+> - **Kevin dio permiso** para usar su diseño (el crédito va en el pie de página y en el README).
+
 ## Objetivo
 
 Una web personal que, en **30 segundos**, deje claro tres cosas:
@@ -74,7 +79,7 @@ Encaja con el README del perfil, que ya usa esos colores, así que **perfil, por
 
 ## Antes de publicar
 
-- [ ] Pedirle a Kevin Guerra permiso para reutilizar su diseño y acordar el crédito (pie de página y README).
+- [x] Permiso de Kevin Guerra para reutilizar su diseño (29/11). Crédito en el pie de página y en el README.
 - [ ] Juntar capturas y videos (ver la tabla de arriba).
 - [ ] Fijar en GitHub los mismos 6 proyectos destacados.
 - [ ] Enlazar el portafolio desde el README del perfil, el CV y LinkedIn.
